@@ -1,0 +1,1542 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Deutschland. Jetzt handeln.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #0a0a0a;
+      --white: #f5f2eb;
+      --gold: #c8a84b;
+      --gold-light: #e8d08a;
+      --red: #c0392b;
+      --gray: #7a7570;
+      --gray-light: #e0ddd6;
+      --section-pad: clamp(5rem, 10vw, 9rem);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.25rem 4rem;
+      background: rgba(10,10,10,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(200,168,75,0.15);
+    }
+    .nav-logo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.3rem;
+      letter-spacing: .12em;
+      color: var(--gold);
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-size: .78rem; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--gray); text-decoration: none; transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+
+    nav {
+      transform: translateY(-100%);                 /* startet ausgeblendet */
+      transition: transform .4s cubic-bezier(.16,1,.3,1);
+    }
+    nav.visible { transform: translateY(0); }       /* eingeblendet */
+
+    /* HERO */
+    .hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 0 4rem 6rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background:
+              radial-gradient(ellipse 80% 60% at 70% 40%, rgba(200,168,75,0.07) 0%, transparent 60%),
+              radial-gradient(ellipse 50% 50% at 20% 80%, rgba(192,57,43,0.06) 0%, transparent 50%);
+    }
+    .hero-line {
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--red) 0%, var(--gold) 50%, var(--red) 100%);
+      transform-origin: left;
+      animation: lineIn 1.4s cubic-bezier(.16,1,.3,1) forwards;
+    }
+    @keyframes lineIn { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+    .hero-eyebrow {
+      font-size: .75rem; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.5rem;
+      opacity: 0; animation: fadeUp .8s .3s forwards;
+    }
+    .hero-title {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(5rem, 14vw, 13rem);
+      line-height: .9;
+      letter-spacing: -.01em;
+      opacity: 0; animation: fadeUp .9s .5s forwards;
+    }
+    .hero-title span { color: var(--gold); }
+    .hero-title em { color: var(--red); font-style: normal; }
+    .hero-sub {
+      margin-top: 2.5rem; max-width: 560px;
+      font-size: 1.1rem; font-weight: 300; color: rgba(245,242,235,.7);
+      opacity: 0; animation: fadeUp .8s .75s forwards;
+    }
+    .hero-cta {
+      margin-top: 3rem; display: flex; gap: 1rem; align-items: center;
+      opacity: 0; animation: fadeUp .8s .95s forwards;
+    }
+    .btn-primary {
+      display: inline-block; padding: .9rem 2.5rem;
+      background: var(--gold); color: var(--black);
+      font-size: .85rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: background .2s, transform .15s;
+    }
+    .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+    .btn-ghost {
+      font-size: .8rem; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--gray); text-decoration: none; border-bottom: 1px solid var(--gray);
+      padding-bottom: 2px; transition: color .2s, border-color .2s;
+    }
+    .btn-ghost:hover { color: var(--white); border-color: var(--white); }
+
+    .hero-scroll {
+      position: absolute; bottom: 2.5rem; right: 4rem;
+      font-size: .7rem; letter-spacing: .15em; text-transform: uppercase;
+      color: var(--gray); writing-mode: vertical-rl;
+      animation: fadeUp .8s 1.2s forwards; opacity: 0;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* SECTIONS */
+    section { padding: var(--section-pad) 4rem; }
+
+    .section-label {
+      font-size: .72rem; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.2rem;
+      display: flex; align-items: center; gap: .75rem;
+    }
+    .section-label::before {
+      content: ''; display: block; width: 2.5rem; height: 1px; background: var(--gold);
+    }
+
+    .display-heading {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 7vw, 6.5rem);
+      line-height: .95; letter-spacing: .01em;
+    }
+    .display-heading span { color: var(--gold); }
+    .display-heading em { color: var(--red); font-style: normal; }
+
+    .body-text {
+      font-size: 1.05rem; line-height: 1.8;
+      color: rgba(245,242,235,.75); max-width: 640px;
+    }
+    .body-text strong { color: var(--white); font-weight: 500; }
+
+    /* DIVIDER */
+    .divider { width: 100%; height: 1px; background: rgba(200,168,75,.12); margin: 0; }
+
+    /* SECTION 1: GELDPOLITIK */
+    .geldpolitik { background: var(--black); }
+    .geldpolitik-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; margin-top: 4rem;
+      align-items: start;
+    }
+    .kette {
+      display: flex; flex-direction: column; gap: 0;
+      margin-top: 2rem;
+    }
+    .kette-item {
+      display: flex; gap: 1.5rem; align-items: flex-start;
+      padding: 1.5rem 0;
+      border-bottom: 1px solid rgba(200,168,75,.1);
+      opacity: 0; transform: translateX(-20px);
+      transition: opacity .6s, transform .6s;
+    }
+    .kette-item.visible { opacity: 1; transform: translateX(0); }
+    .kette-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.2rem; color: var(--gold); opacity: .35;
+      line-height: 1; min-width: 2.5rem;
+    }
+    .kette-text strong { display: block; color: var(--white); font-weight: 500; margin-bottom: .25rem; }
+    .kette-text span { font-size: .9rem; color: var(--gray); }
+
+    /* KANAL-STRIP (Zins-/Kreditkanal) */
+    .kanal-strip { display: flex; align-items: stretch; gap: 0; flex-wrap: nowrap; margin-top: 1rem; }
+    .kanal-step {
+      flex: 1; min-width: 0;
+      border: 1px solid rgba(200,168,75,.2);
+      background: rgba(200,168,75,.04);
+      padding: .75rem .5rem; text-align: center;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .3rem;
+    }
+    .kanal-step .ks-icon { font-size: 1.15rem; }
+    .kanal-step .ks-text { font-size: .7rem; color: var(--white); line-height: 1.25; font-weight: 500; }
+    .kanal-arrow { display: flex; align-items: center; color: var(--gold); font-size: 1rem; padding: 0 .3rem; }
+    .kanal-result { border-left: 3px solid var(--red); background: rgba(192,57,43,.06); }
+    .kanal-step-label {
+      font-size: .72rem; color: var(--gold); text-transform: uppercase;
+      letter-spacing: .1em; margin-bottom: .5rem;
+    }
+    .kanal-note {
+      font-size: .8rem; color: var(--gray); line-height: 1.55;
+      margin-top: 1.25rem; font-style: italic;
+      border-left: 2px solid rgba(200,168,75,.3); padding-left: 1rem;
+    }
+    .kanal-note strong { color: rgba(245,242,235,.85); font-style: normal; }
+
+    /* AKTUELLE LAGE PANEL */
+    .lage-panel {
+      margin-top: 2.5rem;
+      border: 1px solid rgba(200,168,75,.18);
+      padding: 2.25rem 2.5rem;
+    }
+    .lage-title {
+      font-size: .78rem; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--gold); margin-bottom: 1.5rem;
+      display: flex; align-items: center; gap: .75rem;
+    }
+    .lage-title::before { content: ''; display: block; width: 2rem; height: 1px; background: var(--gold); }
+    .lage-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+      background: rgba(200,168,75,.12); border: 1px solid rgba(200,168,75,.12);
+    }
+    .lage-rate { background: var(--black); padding: 1.5rem 1.25rem; text-align: center; position: relative; }
+    .lage-rate-num { font-family: 'Bebas Neue', sans-serif; font-size: 2.8rem; color: var(--gold); line-height: 1; }
+    .lage-rate-num.main { color: var(--gold-light); }
+    .lage-rate-label { font-size: .73rem; color: var(--gray); margin-top: .5rem; line-height: 1.4; }
+    .lage-rate-tag {
+      display: inline-block; font-size: .58rem; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--black); background: var(--gold); padding: .12rem .5rem; margin-top: .5rem; font-weight: 500;
+    }
+    .lage-text { font-size: .92rem; color: rgba(245,242,235,.72); line-height: 1.7; margin-top: 1.5rem; }
+    .lage-text strong { color: var(--white); font-weight: 500; }
+
+    /* STAT BOXES */
+    .stats-row {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+      background: rgba(200,168,75,.12);
+      margin-top: 4rem;
+      border: 1px solid rgba(200,168,75,.12);
+    }
+    .stat-box {
+      background: var(--black); padding: 2.5rem 2rem;
+      opacity: 0; transition: opacity .7s;
+    }
+    .stat-box.visible { opacity: 1; }
+    .stat-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(3rem, 5vw, 4.5rem); color: var(--gold);
+      line-height: 1; margin-bottom: .5rem;
+    }
+    .stat-label { font-size: .82rem; color: var(--gray); line-height: 1.5; }
+
+    /* SECTION 2: PROBLEM */
+    .problem { background: #0f0e0c; }
+    .problem-split { display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; margin-top: 4rem; }
+    .problem-quote {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.4rem, 2.5vw, 2rem);
+      font-style: italic;
+      color: var(--white);
+      line-height: 1.5;
+      border-left: 3px solid var(--gold);
+      padding-left: 2rem;
+      margin: 2.5rem 0;
+    }
+
+    /* SECTION 3: STANDORT */
+    .standort { background: var(--black); }
+    .cards-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+      margin-top: 3.5rem;
+    }
+    .card {
+      border: 1px solid rgba(200,168,75,.15);
+      padding: 2rem 1.75rem;
+      transition: border-color .3s, transform .3s;
+      opacity: 0; transform: translateY(20px);
+      transition: opacity .6s, transform .6s, border-color .3s;
+    }
+    .card.visible { opacity: 1; transform: translateY(0); }
+    .card:hover { border-color: rgba(200,168,75,.5); transform: translateY(-4px) !important; }
+    .card-icon { margin-bottom: 1.2rem; height: 34px; }
+    .card-icon svg { width: 34px; height: 34px; display: block; }
+    .card-neg .card-icon { color: var(--red); }
+    .card-neu .card-icon { color: var(--gold); }
+
+    /* SVG-Icons in weiteren Abschnitten */
+    .flow-icon { color: var(--gold); display: flex; align-items: center; justify-content: center; }
+    .flow-node.highlight .flow-icon { color: var(--red); }
+    .flow-icon svg { width: 26px; height: 26px; display: block; }
+
+    .kanal-step .ks-icon { color: var(--gold); display: flex; align-items: center; justify-content: center; }
+    .kanal-result .ks-icon { color: var(--red); }
+    .ks-icon svg { width: 22px; height: 22px; display: block; }
+
+    .fs-icon svg { width: 24px; height: 24px; display: block; }
+    .fs-pro .fs-icon { color: #2ecc71; }
+    .fs-con .fs-icon { color: var(--red); }
+
+    .ezb-adv-icon { color: #2ecc71; }
+    .ezb-adv-icon svg { width: 40px; height: 40px; display: block; }
+
+    .src-icon { width: 13px; height: 13px; display: inline-block; vertical-align: -2px; margin-right: .3rem; color: var(--gray); }
+    .card-title { font-weight: 500; font-size: 1rem; margin-bottom: .75rem; }
+    .card-text { font-size: .88rem; color: var(--gray); line-height: 1.7; }
+    .card-neg { border-left: 3px solid var(--red); }
+    .card-neu { border-left: 3px solid var(--gold); }
+
+    /* SECTION 4: BEISPIELE */
+    .beispiele { background: #0f0e0c; }
+    .beispiel-list { margin-top: 4rem; display: flex; flex-direction: column; gap: 0; }
+    .beispiel {
+      display: grid; grid-template-columns: 80px 1fr 1fr; gap: 2rem;
+      padding: 3rem 0; border-top: 1px solid rgba(200,168,75,.1);
+      opacity: 0; transition: opacity .7s;
+    }
+    .beispiel.visible { opacity: 1; }
+    .beispiel-num {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 3.5rem; color: var(--gold); opacity: .2; line-height: 1;
+      align-self: start;
+    }
+    .beispiel-country {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.6rem; margin-bottom: .5rem;
+    }
+    .beispiel-tag {
+      display: inline-block; font-size: .7rem; letter-spacing: .12em;
+      text-transform: uppercase; padding: .25rem .75rem;
+      border: 1px solid var(--gold); color: var(--gold); margin-bottom: .75rem;
+    }
+    .beispiel-text { font-size: .92rem; color: rgba(245,242,235,.7); line-height: 1.75; }
+    .beispiel-result { font-size: .9rem; color: rgba(245,242,235,.65); padding-top: .5rem; }
+    .beispiel-result strong { color: var(--gold-light); font-weight: 500; }
+
+    /* RESULT VISUALS (Vorbilder) */
+    .result-viz { margin-top: 1.1rem; padding-top: 1rem; border-top: 1px solid rgba(200,168,75,.1); }
+    .result-viz-title { font-size: .66rem; letter-spacing: .07em; text-transform: uppercase; color: var(--gray); margin-bottom: .7rem; }
+    .vsbar-row { display: flex; align-items: center; gap: .6rem; margin-bottom: .5rem; }
+    .vsbar-name { font-size: .72rem; color: var(--gray); min-width: 4.8rem; }
+    .vsbar-track { flex: 1; height: 10px; background: rgba(255,255,255,.06); border-radius: 5px; overflow: hidden; }
+    .vsbar-fill { height: 100%; width: 0; border-radius: 5px; transition: width 1.1s cubic-bezier(.16,1,.3,1); }
+    .vsbar-fill.model { background: var(--gold); }
+    .vsbar-fill.de { background: rgba(192,57,43,.7); }
+    .vsbar-val { font-size: .72rem; min-width: 3.4rem; text-align: right; font-variant-numeric: tabular-nums; color: var(--white); }
+    .ring-viz { display: flex; align-items: center; gap: 1rem; }
+    .ring-svg { width: 64px; height: 64px; flex-shrink: 0; }
+    .ring-prog { transition: stroke-dashoffset 1.3s cubic-bezier(.16,1,.3,1); }
+    .ring-cap { font-size: .74rem; color: var(--gray); line-height: 1.45; }
+    .ring-cap strong { color: var(--gold-light); display: block; font-size: 1.15rem; font-weight: 500; margin-bottom: .15rem; }
+
+    /* SECTION 5: EZB GRENZEN */
+    .ezb-grenzen { background: var(--black); }
+    .ezb-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 6rem; margin-top: 4rem; }
+    .fluch-segen { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; }
+    .fs-item {
+      padding: 1.5rem; border: 1px solid rgba(200,168,75,.1);
+      display: flex; gap: 1.5rem; align-items: flex-start;
+    }
+    .fs-icon { font-size: 1.5rem; min-width: 2rem; }
+    .fs-title { font-weight: 500; margin-bottom: .35rem; }
+    .fs-text { font-size: .88rem; color: var(--gray); line-height: 1.6; }
+    .fs-pro { border-left: 3px solid #2ecc71; }
+    .fs-con { border-left: 3px solid var(--red); }
+
+    /* SECTION 6: FAZIT */
+    .fazit {
+      background: linear-gradient(160deg, #0f0e0c 0%, #110f09 100%);
+      text-align: center; padding: var(--section-pad) 4rem;
+      position: relative; overflow: hidden;
+    }
+    .fazit::before {
+      content: 'HANDELN';
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(8rem, 22vw, 20rem);
+      color: rgba(200,168,75,.04); white-space: nowrap; pointer-events: none;
+      letter-spacing: .05em;
+    }
+    .fazit-content { position: relative; z-index: 1; max-width: 780px; margin: 0 auto; }
+    .fazit-list {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px;
+      background: rgba(200,168,75,.12);
+      border: 1px solid rgba(200,168,75,.12);
+      margin: 3.5rem auto; max-width: 800px; text-align: left;
+    }
+    .fazit-item {
+      background: #0f0e0c; padding: 2.25rem 2rem;
+      display: flex; gap: 1.25rem; align-items: flex-start;
+    }
+    .fazit-check { color: var(--gold); font-size: 1.2rem; margin-top: .15rem; font-weight: 500; }
+    .fazit-item-text strong { display: block; font-weight: 500; margin-bottom: .35rem; font-size: 1.15rem; }
+    .fazit-item-text span { font-size: .9rem; color: var(--gray); line-height: 1.55; }
+
+    .beispiel-num { font-size: 2.2rem; line-height: 1; align-self: start; min-width: 2.5rem; }
+    .fazit-closing {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.3rem, 2.5vw, 1.9rem);
+      font-style: italic; line-height: 1.5;
+      color: rgba(245,242,235,.85); margin-bottom: 3rem;
+    }
+
+    /* CTA BAND */
+    .cta-band {
+      background: var(--gold); padding: 3.5rem 4rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .cta-band-text {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(1.8rem, 3.5vw, 3rem);
+      color: var(--black); letter-spacing: .02em;
+    }
+    .btn-dark {
+      display: inline-block; padding: 1rem 3rem;
+      background: var(--black); color: var(--gold);
+      font-size: .85rem; font-weight: 500; letter-spacing: .1em; text-transform: uppercase;
+      text-decoration: none; transition: background .2s;
+      white-space: nowrap;
+    }
+    .btn-dark:hover { background: #1a1a1a; }
+
+    /* FOOTER */
+    footer {
+      background: var(--black); padding: 3rem 4rem;
+      display: flex; justify-content: space-between; align-items: center;
+      border-top: 1px solid rgba(200,168,75,.1);
+    }
+    .footer-logo {
+      font-family: 'Bebas Neue', sans-serif; color: var(--gold);
+      font-size: 1.1rem; letter-spacing: .12em;
+    }
+    .footer-note { font-size: .78rem; color: var(--gray); }
+
+    /* PROGRESS BAR */
+    .progress-bar {
+      position: fixed; top: 0; left: 0; height: 2px;
+      background: var(--gold); z-index: 200;
+      transform-origin: left; transform: scaleX(0);
+      transition: transform .1s linear;
+    }
+
+    /* DATEN SECTION */
+    .daten { background: #0a0a08; }
+    .daten-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; margin-bottom: 5rem; align-items: end; }
+    .daten-source {
+      font-size: .72rem; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--gray); margin-top: 1rem;
+      display: flex; align-items: center; gap: .5rem;
+    }
+    .daten-source::before { content:''; display:block; width:1.5rem; height:1px; background:var(--gray); }
+
+    .charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .chart-card {
+      border: 1px solid rgba(200,168,75,.15);
+      padding: 2rem;
+      opacity: 0; transform: translateY(16px);
+      transition: opacity .6s, transform .6s, border-color .3s;
+    }
+    .chart-card.visible { opacity: 1; transform: translateY(0); }
+    .chart-card:hover { border-color: rgba(200,168,75,.4); }
+    .chart-title { font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); margin-bottom: .4rem; }
+    .chart-headline { font-weight: 500; font-size: 1rem; margin-bottom: 1.5rem; line-height: 1.4; }
+
+    /* Bar chart */
+    .bar-chart { display: flex; flex-direction: column; gap: .65rem; }
+    .bar-row { display: flex; align-items: center; gap: .75rem; }
+    .bar-flag { font-size: 1rem; min-width: 1.4rem; text-align: center; }
+    .bar-label { font-size: .75rem; color: var(--gray); min-width: 3.5rem; }
+    .bar-track { flex: 1; height: 8px; background: rgba(255,255,255,.06); border-radius: 4px; overflow: hidden; }
+    .bar-fill {
+      height: 100%; border-radius: 4px;
+      background: var(--gold);
+      width: 0; transition: width 1.2s cubic-bezier(.16,1,.3,1);
+    }
+    .bar-fill.de { background: var(--red); }
+    .bar-fill.low { background: #2ecc71; }
+    .bar-val { font-size: .75rem; color: var(--white); min-width: 2.8rem; text-align: right; font-variant-numeric: tabular-nums; }
+
+    /* Lohnstückkosten line chart (SVG) */
+    .svg-chart { width: 100%; height: 160px; }
+
+    /* BIP donut/segment */
+    .bip-wrap { display: flex; gap: 2rem; align-items: center; justify-content: center; margin-top: .5rem; }
+    .bip-bars { display: flex; gap: 1.5rem; }
+    .bip-col { display: flex; flex-direction: column; gap: 3px; align-items: center; }
+    .bip-col-label { font-size: .7rem; color: var(--gray); margin-bottom: .4rem; }
+    .bip-seg {
+      width: 52px; display: flex; align-items: center; justify-content: center;
+      font-size: .68rem; font-weight: 500; color: rgba(0,0,0,.75);
+      border-radius: 2px; transition: height 1s cubic-bezier(.16,1,.3,1);
+    }
+    .bip-legend { display: flex; flex-direction: column; gap: .5rem; }
+    .bip-legend-item { display: flex; align-items: center; gap: .5rem; font-size: .72rem; color: var(--gray); }
+    .bip-dot { width: 8px; height: 8px; border-radius: 2px; }
+
+    /* Erwerbsbevölkerung */
+    .erwerb-chart { display: flex; flex-direction: column; gap: .55rem; }
+    .erwerb-row { display: flex; align-items: center; gap: .75rem; }
+    .erwerb-track { flex: 1; height: 8px; background: rgba(255,255,255,.06); border-radius: 4px; position: relative; }
+    .erwerb-zero { position: absolute; left: 50%; top: -3px; width: 1px; height: 14px; background: rgba(255,255,255,.2); }
+    .erwerb-bar {
+      position: absolute; top: 0; height: 8px; border-radius: 4px;
+      transition: width 1.2s cubic-bezier(.16,1,.3,1), left 1.2s cubic-bezier(.16,1,.3,1);
+    }
+    .erwerb-pos { background: #2ecc71; left: 50%; }
+    .erwerb-neg { background: var(--red); right: 50%; }
+    .erwerb-val { font-size: .72rem; min-width: 3.2rem; text-align: right; font-variant-numeric: tabular-nums; }
+    .erwerb-pos-val { color: #2ecc71; }
+    .erwerb-neg-val { color: #e74c3c; }
+
+    /* FLOWCHART - Argumentationskette */
+    .flow-wrap {
+      margin-top: 1rem;
+      display: flex; flex-direction: column; align-items: center; gap: 0;
+    }
+    .flow-node {
+      width: 100%; max-width: 420px;
+      border: 1px solid rgba(200,168,75,.25);
+      padding: 1rem 1.5rem;
+      display: flex; align-items: center; gap: 1rem;
+      background: rgba(200,168,75,.04);
+      opacity: 0; transform: translateY(12px);
+      transition: opacity .5s, transform .5s, border-color .3s, background .3s;
+      position: relative;
+    }
+    .flow-node.visible { opacity: 1; transform: translateY(0); }
+    .flow-node:hover { border-color: var(--gold); background: rgba(200,168,75,.09); }
+    .flow-node.highlight { border-color: var(--red); background: rgba(192,57,43,.08); }
+    .flow-node.highlight:hover { border-color: #e74c3c; background: rgba(192,57,43,.13); }
+    .flow-icon {
+      font-size: 1.5rem; min-width: 2.2rem; text-align: center;
+    }
+    .flow-label { font-size: .95rem; font-weight: 500; color: var(--white); }
+    .flow-sub { font-size: .78rem; color: var(--gray); margin-top: .1rem; }
+    .flow-arrow {
+      display: flex; flex-direction: column; align-items: center;
+      margin: 0; gap: 0;
+      opacity: 0; transition: opacity .5s;
+    }
+    .flow-arrow.visible { opacity: 1; }
+    .flow-arrow-line {
+      width: 1px; height: 22px;
+      background: linear-gradient(to bottom, rgba(200,168,75,.4), rgba(200,168,75,.8));
+    }
+    .flow-arrow-head {
+      width: 0; height: 0;
+      border-left: 5px solid transparent;
+      border-right: 5px solid transparent;
+      border-top: 7px solid rgba(200,168,75,.8);
+    }
+    .flow-badge {
+      position: absolute; right: -1px; top: 50%; transform: translateY(-50%);
+      font-size: .62rem; letter-spacing: .08em; text-transform: uppercase;
+      padding: .2rem .6rem; background: var(--gold); color: var(--black);
+      font-weight: 500;
+    }
+    .flow-badge-red {
+      background: var(--red); color: var(--white);
+    }
+
+    /* BIP CHART - improved grouped bars */
+    .bip-chart-wrap { margin-top: 1rem; }
+    .bip-groups { display: flex; align-items: flex-end; gap: 1.5rem; height: 200px; padding: 0 .5rem; }
+    .bip-group { display: flex; gap: 6px; align-items: flex-end; flex: 1; position: relative; }
+    .bip-group-label {
+      position: absolute; bottom: -1.5rem; left: 50%; transform: translateX(-50%);
+      font-size: .72rem; color: var(--gray); white-space: nowrap;
+    }
+    .bip-bar-col { display: flex; flex-direction: column; align-items: center; gap: 2px; justify-content: flex-end; }
+    .bip-bar-col-label { font-size: .65rem; color: var(--gray); }
+    .bip-bar-rect {
+      width: 36px; border-radius: 2px 2px 0 0;
+      transition: height 1.1s cubic-bezier(.16,1,.3,1);
+      position: relative;
+    }
+    .bip-bar-val {
+      position: absolute; top: -1.4rem; left: 50%; transform: translateX(-50%);
+      font-size: .68rem; font-weight: 500; white-space: nowrap;
+    }
+    .bip-axis { height: 1px; background: rgba(255,255,255,.12); margin: 1.5rem 0 2.5rem; }
+    .bip-legend-row { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; }
+    .bip-leg-item { display: flex; align-items: center; gap: .4rem; font-size: .72rem; color: var(--gray); }
+    .bip-leg-dot { width: 10px; height: 10px; border-radius: 2px; }
+
+    /* QUOTE with attribution */
+    .attributed-quote {
+      border-left: 3px solid var(--gold);
+      padding: 1.25rem 1.5rem;
+      margin: 2rem 0;
+      background: rgba(200,168,75,.04);
+    }
+    .attributed-quote p {
+      font-family: 'DM Serif Display', serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: var(--white);
+      margin-bottom: .6rem;
+    }
+    .quote-attribution {
+      font-size: .72rem; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    /* EZB ADVANTAGE BAND */
+    .ezb-advantage {
+      margin: 3rem 0 0;
+      padding: 2rem 2.5rem;
+      border: 1px solid rgba(46,204,113,.25);
+      background: rgba(46,204,113,.04);
+      display: grid; grid-template-columns: auto 1fr; gap: 1.5rem; align-items: center;
+    }
+    .ezb-adv-icon { font-size: 2.5rem; }
+    .ezb-adv-title { font-weight: 500; font-size: 1rem; color: #2ecc71; margin-bottom: .4rem; }
+    .ezb-adv-text { font-size: .9rem; color: rgba(245,242,235,.7); line-height: 1.65; }
+
+    .bip-svg-bar { transition: y 1.1s cubic-bezier(.16,1,.3,1), height 1.1s cubic-bezier(.16,1,.3,1); }
+    .bip-svg-lbl { transition: y 1.1s cubic-bezier(.16,1,.3,1), opacity .6s; }
+
+    /* RESPONSIVE */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      section { padding: 4rem 1.5rem; }
+      .hero { padding: 0 1.5rem 4rem; }
+      .hero-scroll { display: none; }
+      .daten-intro { grid-template-columns: 1fr; gap: 2rem; }
+      .charts-grid { grid-template-columns: 1fr; }
+      .cards-grid { grid-template-columns: 1fr; }
+      .stats-row { grid-template-columns: 1fr; }
+      .beispiel { grid-template-columns: 50px 1fr; }
+      .beispiel-result { grid-column: 2; }
+      .fazit-list { grid-template-columns: 1fr; }
+      .cta-band { flex-direction: column; gap: 2rem; text-align: center; }
+      footer { flex-direction: column; gap: 1rem; text-align: center; }
+      .lage-grid { grid-template-columns: 1fr; }
+      .lage-panel { padding: 1.5rem 1.25rem; }
+      .kanal-strip { flex-direction: column; }
+      .kanal-arrow { transform: rotate(90deg); padding: .2rem 0; justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<nav>
+  <div class="nav-logo">Deutschland. Jetzt.</div>
+  <ul class="nav-links">
+    <li><a href="#geldpolitik">Geldpolitik</a></li>
+    <li><a href="#problem">Das Problem</a></li>
+    <li><a href="#standort">Standort</a></li>
+    <li><a href="#daten">Zahlen</a></li>
+    <li><a href="#beispiele">Vorbilder</a></li>
+    <li><a href="#fazit">Fazit</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-line"></div>
+  <p class="hero-eyebrow">Powi Labor Q2 · Geldpolitik &amp; Wettbewerbsfähigkeit</p>
+  <h1 class="hero-title">
+    Deutschland<br>
+    <span>braucht</span><br>
+    <em>Wandel.</em>
+  </h1>
+  <p class="hero-sub">
+    Die EZB kann den Leitzins senken. Aber sie kann nicht innovieren.
+    Das kann nur Deutschland selbst — durch strukturelle Reformen, Investitionen
+    und den Mut zur Veränderung.
+  </p>
+  <div class="hero-cta">
+    <a href="#geldpolitik" class="btn-primary">Jetzt lesen</a>
+    <a href="#fazit" class="btn-ghost">Direkt zum Fazit</a>
+  </div>
+  <span class="hero-scroll">Scroll ↓</span>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 1: GELDPOLITIK -->
+<section class="geldpolitik" id="geldpolitik">
+  <p class="section-label">01 · Geldpolitik</p>
+  <div class="geldpolitik-grid">
+    <div>
+      <h2 class="display-heading">Die EZB<br>und ihre<br><span>Grenzen.</span></h2>
+      <p class="body-text" style="margin-top:2rem;">
+        Die Europäische Zentralbank hat ein klares Ziel: <strong>Preisstabilität.</strong>
+        Ihr wichtigstes Werkzeug ist der Leitzins. Doch dieser Hebel wirkt auf ganz Europa —
+        nicht nur auf Deutschland. Und genau darin liegt das Problem.
+      </p>
+      <p class="body-text" style="margin-top:1.5rem;">
+        Erhöht die EZB den Zins, um die Inflation zu bekämpfen, verteuert sie zugleich Kredite
+        in der gesamten Eurozone — und trifft damit auch die deutschen Unternehmen und Exporteure.
+      </p>
+    </div>
+    <div>
+      <p class="kanal-step-label" style="margin-bottom:.5rem;">Zwei Wirkungskanäle des Leitzins</p>
+
+      <!-- KANAL 1: Zins-/Kreditkanal (Hauptkanal) -->
+      <p class="kanal-step-label">① Hauptkanal: Zins- &amp; Kreditkanal</p>
+      <div class="kanal-strip" id="kanal-strip">
+        <div class="kanal-step"><span class="ks-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5"/><path d="M4 9v9"/><path d="M9 9v9"/><path d="M15 9v9"/><path d="M20 9v9"/><path d="M2.5 21h19"/></svg></span><span class="ks-text">Leitzins ↑</span></div>
+        <div class="kanal-arrow">→</div>
+        <div class="kanal-step"><span class="ks-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M2.5 9.5h19"/></svg></span><span class="ks-text">Kredite teurer</span></div>
+        <div class="kanal-arrow">→</div>
+        <div class="kanal-step"><span class="ks-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V10l6 4V10l6 4V7l6 3v11z"/><path d="M3 21h18"/></svg></span><span class="ks-text">weniger Investition &amp; Konsum</span></div>
+        <div class="kanal-arrow">→</div>
+        <div class="kanal-step"><span class="ks-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="17" cy="20" r="1.4"/><path d="M2 3h2.5l2.2 12.5a1.5 1.5 0 0 0 1.5 1.2h8.6a1.5 1.5 0 0 0 1.5-1.2L20.5 7H6"/></svg></span><span class="ks-text">Nachfrage ↓</span></div>
+        <div class="kanal-arrow">→</div>
+        <div class="kanal-step kanal-result"><span class="ks-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l6 6 4-4 7 7"/><path d="M17 16h4v-4"/></svg></span><span class="ks-text">Inflation ↓</span></div>
+      </div>
+
+      <!-- KANAL 2: Wechselkurs & Export -->
+      <p class="kanal-step-label" style="margin-top:2rem;">② Zweiter Kanal: Wechselkurs &amp; Export</p>
+      <div class="flow-wrap" id="flowchart">
+        <div class="flow-node" id="fn0">
+          <div class="flow-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5"/><path d="M4 9v9"/><path d="M9 9v9"/><path d="M15 9v9"/><path d="M20 9v9"/><path d="M2.5 21h19"/></svg></div>
+          <div>
+            <div class="flow-label">EZB erhöht den Leitzins</div>
+            <div class="flow-sub">Reaktion auf steigende Inflation im Euroraum</div>
+          </div>
+          <div class="flow-badge">Auslöser</div>
+        </div>
+        <div class="flow-arrow" id="fa0"><div class="flow-arrow-line"></div><div class="flow-arrow-head"></div></div>
+
+        <div class="flow-node" id="fn1">
+          <div class="flow-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5a4.5 4.5 0 1 0 0 7"/><path d="M6.5 11h6"/><path d="M6.5 13.5h5"/></svg></div>
+          <div>
+            <div class="flow-label">Euro wird attraktiver für Investoren</div>
+            <div class="flow-sub">Höhere Renditen locken internationales Kapital</div>
+          </div>
+        </div>
+        <div class="flow-arrow" id="fa1"><div class="flow-arrow-line"></div><div class="flow-arrow-head"></div></div>
+
+        <div class="flow-node" id="fn2">
+          <div class="flow-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 7-7"/><path d="M17 8h4v4"/></svg></div>
+          <div>
+            <div class="flow-label">Eurokurs steigt</div>
+            <div class="flow-sub">Mehr Nachfrage nach Euro → Aufwertung</div>
+          </div>
+        </div>
+        <div class="flow-arrow" id="fa2"><div class="flow-arrow-line"></div><div class="flow-arrow-head"></div></div>
+
+        <div class="flow-node" id="fn3">
+          <div class="flow-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6h11v9h-11z"/><path d="M13.5 9h4l3 3v3h-7z"/><circle cx="6.5" cy="18" r="1.6"/><circle cx="17.5" cy="18" r="1.6"/></svg></div>
+          <div>
+            <div class="flow-label">Deutsche Exporte werden teurer</div>
+            <div class="flow-sub">Autos, Maschinen, Chemie — alles kostet im Ausland mehr</div>
+          </div>
+        </div>
+        <div class="flow-arrow" id="fa3"><div class="flow-arrow-line"></div><div class="flow-arrow-head"></div></div>
+
+        <div class="flow-node highlight" id="fn4">
+          <div class="flow-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l6 6 4-4 7 7"/><path d="M17 16h4v-4"/></svg></div>
+          <div>
+            <div class="flow-label">Wettbewerbsfähigkeit sinkt</div>
+            <div class="flow-sub">Asiaten und Amerikaner kaufen woanders</div>
+          </div>
+          <div class="flow-badge flow-badge-red">Ergebnis</div>
+        </div>
+      </div>
+
+      <p class="kanal-note">
+        <strong>Achtung – Zielkonflikt:</strong> Ein stärkerer Euro verteuert zwar deutsche
+        Exporte, macht aber gleichzeitig Energie- und Rohstoffimporte billiger und dämpft so
+        die importierte Inflation. Geldpolitik ist immer eine Abwägung — kein einfacher Hebel.
+      </p>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-box">
+      <div class="stat-num">2 %</div>
+      <div class="stat-label">Inflationsziel des EZB-Rats<br>(Strategie 2021) · Mandat „Preisstabilität" aus Art.&nbsp;127 AEUV</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">20+</div>
+      <div class="stat-label">Länder, für die<br><em>ein</em> Leitzins gilt</div>
+    </div>
+    <div class="stat-box">
+      <div class="stat-num">0</div>
+      <div class="stat-label">Eigene geldpolitische<br>Instrumente Deutschlands</div>
+    </div>
+  </div>
+
+  <!-- AKTUELLE LAGE PANEL -->
+  <div class="lage-panel">
+    <div class="lage-title">Die drei Leitzinsen — und die aktuelle Lage (Stand Mai 2026)</div>
+    <div class="lage-grid">
+      <div class="lage-rate">
+        <div class="lage-rate-num main">2,00 %</div>
+        <div class="lage-rate-label">Einlagenzins</div>
+        <div class="lage-rate-tag">steuert den Kurs</div>
+      </div>
+      <div class="lage-rate">
+        <div class="lage-rate-num">2,15 %</div>
+        <div class="lage-rate-label">Hauptrefinanzierungs&shy;satz</div>
+      </div>
+      <div class="lage-rate">
+        <div class="lage-rate-num">2,40 %</div>
+        <div class="lage-rate-label">Spitzenrefinanzierungs&shy;satz</div>
+      </div>
+    </div>
+    <p class="lage-text">
+      Seit der Reform des Handlungsrahmens (2024) steuert die EZB ihren Kurs vor allem über den
+      <strong>Einlagenzins</strong>. Nach mehreren Senkungen pausiert sie seit Mitte 2025.
+      Doch die Inflation im Euroraum ist im April 2026 wieder auf <strong>3,0 %</strong> gestiegen —
+      getrieben vor allem von <strong>Energiepreisen</strong> und geopolitischen Risiken.
+      Genau das ist der Kern des Problems: Diese <strong>angebotsseitige (importierte) Inflation</strong>
+      lässt sich mit dem Leitzins kaum bekämpfen. Der Zins dämpft die Nachfrage —
+      gegen einen Energiepreis-Schock von der Angebotsseite ist er ein stumpfes Werkzeug.
+    </p>
+  </div>
+
+  <div class="ezb-advantage">
+    <div class="ezb-adv-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/></svg></div>
+    <div>
+      <div class="ezb-adv-title">Aber: Die EZB leistet Entscheidendes — Preisstabilität als Fundament</div>
+      <div class="ezb-adv-text">
+        Trotz ihrer Grenzen schafft die EZB das, was kein nationales Instrument ersetzen könnte:
+        <strong style="color:var(--white)">verlässliche Preisstabilität</strong> für alle 20 Euroländer.
+        Unternehmen können langfristig planen, Löhne real kalkulieren, Investitionen sichern.
+        Ohne diese Basis wäre strukturelles Wachstum in Deutschland gar nicht möglich —
+        die Geldpolitik schafft den Rahmen, auch wenn sie ihn nicht füllen kann.
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 2: EZB FLUCH UND SEGEN -->
+<section class="ezb-grenzen" id="ezb">
+  <p class="section-label">02 · Die EZB — Fluch und Segen</p>
+  <div class="ezb-grid">
+    <div>
+      <h2 class="display-heading">Eine Währung.<br><span>Zwanzig</span><br>Schicksale.</h2>
+      <p class="body-text" style="margin-top:2rem;">
+        Die Einheitswährung ist Deutschlands stärkstes Handelsinstrument —
+        und gleichzeitig seine größte geldpolitische Fessel. Die EZB kann nicht
+        auf Deutschland reagieren. Sie reagiert auf den <strong>Euroraum als Ganzes.</strong>
+      </p>
+      <p class="body-text" style="margin-top:1.5rem;">
+        Wenn der Leitzins an der <strong>Nullzinsgrenze</strong> angekommen ist, greift die EZB
+        zu unkonventionellen Instrumenten — vor allem zu <strong>Anleihekaufprogrammen
+        (Quantitative Lockerung)</strong>, um die Geldmenge indirekt zu erhöhen. Wie stark dieser
+        Kurs insgesamt wirkt, lässt sich am sogenannten <em>Schattenzins</em> ablesen —
+        einem rechnerischen, teils negativen Zins. Doch all das bleiben Behelfslösungen:
+        Sie ersetzen keine nationale Strukturpolitik.
+      </p>
+      <p class="body-text" style="margin-top:1.5rem;">
+        Die Schlussfolgerung ist eindeutig: <strong>Deutschland muss die Instrumente nutzen,
+        die es selbst in der Hand hält.</strong>
+      </p>
+    </div>
+    <div>
+      <p style="font-size:.8rem; letter-spacing:.1em; text-transform:uppercase; color:var(--gray); margin-bottom:1.5rem;">Die Spielregeln der Währungsunion</p>
+      <div class="fluch-segen">
+        <div class="fs-item fs-pro">
+          <div class="fs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></div>
+          <div>
+            <div class="fs-title">Vorteil: Freier Handel</div>
+            <div class="fs-text">Kein Wechselkursrisiko innerhalb des Euroraums. Für eine Exportnation wie Deutschland ein enormer struktureller Vorteil.</div>
+          </div>
+        </div>
+        <div class="fs-item fs-pro">
+          <div class="fs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></div>
+          <div>
+            <div class="fs-title">Vorteil: Preisstabilität</div>
+            <div class="fs-text">Die EZB sichert Planungssicherheit für Unternehmen — eine wesentliche Grundlage für Investitionen und Wachstum.</div>
+          </div>
+        </div>
+        <div class="fs-item fs-con">
+          <div class="fs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></div>
+          <div>
+            <div class="fs-title">Nachteil: Kein eigener Leitzins</div>
+            <div class="fs-text">Deutschland kann nicht eigenständig auf konjunkturelle Schwächen reagieren. Was für Südeuropa richtig ist, kann für Deutschland falsch sein.</div>
+          </div>
+        </div>
+        <div class="fs-item fs-con">
+          <div class="fs-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></div>
+          <div>
+            <div class="fs-title">Nachteil: Importierte Geldpolitik</div>
+            <div class="fs-text">Entscheidungen der EZB sind Kompromisse. Deutschlands spezifische Wirtschaftslage wird dabei oft nicht priorisiert.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 3: DAS PROBLEM -->
+<section class="problem" id="problem">
+  <p class="section-label">03 · Das strukturelle Problem</p>
+  <div class="problem-split">
+    <div>
+      <h2 class="display-heading">Importierte<br><em>Inflation.</em><br>Eigene<br><span>Schwäche.</span></h2>
+    </div>
+    <div>
+      <p class="body-text">
+        Deutschland ist energieabhängig. Steigen die globalen Energiepreise —
+        ausgelöst durch geopolitische Krisen oder Lieferengpässe —
+        importiert Deutschland diese Inflation direkt.
+      </p>
+      <p class="body-text">
+        Steigende Energiepreise erhöhen die <strong>Produktionskosten.</strong>
+        Um die Kaufkraft der Arbeitnehmer zu sichern, steigen die Löhne.
+        Das treibt die <strong>Lohnstückkosten</strong> nach oben — und macht
+        deutsche Produkte im internationalen Vergleich immer weniger konkurrenzfähig.
+      </p>
+      <p class="body-text" style="margin-top:1.5rem;">
+        Entscheidend ist die <strong>Art</strong> dieser Inflation: Sie kommt von der
+        <strong>Angebotsseite</strong> (cost-push), nicht von einer überhitzten Nachfrage.
+        Der Leitzins wirkt aber genau dort — auf der Nachfrageseite. Gegen einen Energiepreis-Schock
+        ist er deshalb ein stumpfes Werkzeug: Die EZB kann die Inflation nur bremsen, indem sie die
+        ganze Wirtschaft ausbremst — die Ursache beheben kann sie nicht.
+      </p>
+      <p class="body-text" style="margin-top:1.5rem;">
+        Im Ergebnis: Nicht nur die Geldpolitik stößt an ihre Grenzen. Der <strong>Standort Deutschland</strong>
+        selbst verliert seinen Vorteil.
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 4: STANDORT -->
+<section class="standort" id="standort">
+  <p class="section-label">04 · Standort Deutschland</p>
+  <h2 class="display-heading">Was bremst<br>uns <em>aus?</em><br>Was trägt<br><span>uns?</span></h2>
+
+  <div class="cards-grid" style="margin-top:3.5rem;">
+    <div class="card card-neg">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-5 9 5"/><path d="M4 9v9"/><path d="M9 9v9"/><path d="M15 9v9"/><path d="M20 9v9"/><path d="M2.5 21h19"/></svg>
+      </div>
+      <div class="card-title">Bürokratie als Innovationsbremse</div>
+      <div class="card-text">Unternehmen brauchen in Deutschland deutlich länger für Genehmigungen als in vielen Vergleichsländern. Startups wandern ab — nach Amsterdam, London, Stockholm.</div>
+    </div>
+    <div class="card card-neg">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7l1-8z"/></svg>
+      </div>
+      <div class="card-title">Zu hohe Energiepreise</div>
+      <div class="card-text">Industriestrom in Deutschland kostet ein Vielfaches der Preise in den USA oder China. Energieintensive Branchen verlagern Produktion ins Ausland. BASF und andere Konzerne haben es bereits getan.</div>
+    </div>
+    <div class="card card-neg">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14l-2 7 5.5-3 5.5 3-2-7"/></svg>
+      </div>
+      <div class="card-title">Qualitätssiegel verblasst</div>
+      <div class="card-text">„Made in Germany" war jahrzehntelang ein Garant für Qualität. Heute holen asiatische Hersteller auf — in Automobil, Elektronik und Maschinenbau gleichermaßen.</div>
+    </div>
+    <div class="card card-neu">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6.5L4.8 18.5A2 2 0 0 0 6.5 21.5h11a2 2 0 0 0 1.7-3L14 9.5V3"/><path d="M7.5 15.5h9"/></svg>
+      </div>
+      <div class="card-title">Starke Forschungslandschaft</div>
+      <div class="card-text">Deutschland hat weltweit führende Universitäten und Forschungseinrichtungen. Das Fraunhofer-Institut ist globales Vorbild angewandter Forschung.</div>
+    </div>
+    <div class="card card-neu">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5"/><path d="M16 5.6a3 3 0 0 1 0 5.4"/><path d="M17.5 15c2.4.4 3.9 2.3 3.9 5"/></svg>
+      </div>
+      <div class="card-title">Stabiles Sozialsystem</div>
+      <div class="card-text">Soziale Sicherheit schafft Vertrauen und Planbarkeit — Grundlage für unternehmerisches Risiko und gesellschaftlichen Zusammenhalt.</div>
+    </div>
+    <div class="card card-neu">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3c2.6 2.6 4 5.7 4 9s-1.4 6.4-4 9c-2.6-2.6-4-5.7-4-9s1.4-6.4 4-9z"/></svg>
+      </div>
+      <div class="card-title">Exportnetzwerk</div>
+      <div class="card-text">Deutschlands globales Handelsnetzwerk ist einzigartig. Dieser Zugang zu Weltmärkten ist ein Vorteil, den strukturelle Reformen direkt nutzen können.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 5: DATEN VOM BUNDESTAG -->
+<section class="daten" id="daten">
+  <p class="section-label">05 · Zahlen &amp; Fakten</p>
+  <div class="daten-intro">
+    <div>
+      <h2 class="display-heading">Die Daten<br>lügen<br><em>nicht.</em></h2>
+    </div>
+    <div>
+      <p class="body-text">
+        Bundeskanzler Friedrich Merz beschrieb Anfang 2026 die Lage der deutschen Wirtschaft
+        als <strong>kritisch</strong>: Produktivität zu niedrig, Bürokratie- und Steuerkosten zu hoch.
+        Die Wissenschaftlichen Dienste des Deutschen Bundestages haben die Zahlen zusammengetragen —
+        und sie zeichnen ein klares Bild.
+      </p>
+      <p class="body-text" style="margin-top:1.25rem;">
+        Im internationalen Vergleich mit den G7-Staaten, Skandinavien und China zeigt sich:
+        Deutschland verliert in fast jedem entscheidenden Indikator an Boden.
+        Das ist kein Strukturproblem der Vergangenheit — es ist die Krise der Gegenwart.
+      </p>
+      <p class="daten-source">Quelle: Wissenschaftliche Dienste des Deutschen Bundestages, Nr. 01/26 (Januar 2026)</p>
+    </div>
+  </div>
+
+  <div class="charts-grid">
+
+    <!-- CHART 1: INDUSTRIESTROMPREISE -->
+    <div class="chart-card" id="chart-strom">
+      <div class="chart-title">Energiekosten</div>
+      <div class="chart-headline">Hoher Industriestrompreis in Deutschland — der höchste in der G7</div>
+      <div class="bar-chart" id="bars-strom"></div>
+      <p style="font-size:.72rem;color:var(--gray);margin-top:1.25rem;">Industriestrompreise 2024 in britischen Pence/kWh · Quelle: Bundestag WD5, IEA</p>
+    </div>
+
+    <!-- CHART 2: UNTERNEHMENSSTEUERN -->
+    <div class="chart-card" id="chart-steuer">
+      <div class="chart-title">Steuerbelastung</div>
+      <div class="chart-headline">Deutschlands Unternehmenssteuer: Höchster effektiver Satz im G7-Vergleich</div>
+      <div class="bar-chart" id="bars-steuer"></div>
+      <p style="font-size:.72rem;color:var(--gray);margin-top:1.25rem;">Effektiver Durchschnittssteuersatz auf Investitionserträge 2024 (%) · Quelle: OECD / Bundestag WD5</p>
+    </div>
+
+    <!-- CHART 3: DEUTSCHLANDS BIP-ANTEIL -->
+    <div class="chart-card" id="chart-bip">
+      <div class="chart-title">Wirtschaftsgewicht</div>
+      <div class="chart-headline">Deutschlands Anteil am Welt-BIP hat sich seit 1995 fast halbiert</div>
+      <div class="bip-chart-wrap">
+        <div id="bip-groups" style="width:100%;"></div>
+      </div>
+      <p style="font-size:.72rem;color:var(--gray);margin-top:1.25rem;">Anteile an der globalen Wirtschaftsleistung 1995 vs. 2024 · Quelle: Weltbank / Bundestag WD5</p>
+    </div>
+
+    <!-- CHART 4: ERWERBSBEVÖLKERUNG -->
+    <div class="chart-card" id="chart-erwerb">
+      <div class="chart-title">Demografischer Wandel</div>
+      <div class="chart-headline">Erwerbsbevölkerung schrumpft bis 2033 — Deutschland trifft es am stärksten</div>
+      <div class="erwerb-chart" id="bars-erwerb"></div>
+      <p style="font-size:.72rem;color:var(--gray);margin-top:1.25rem;">Projizierte Veränderung der Erwerbsbevölkerung (15–64 J.) 2023–2033 · Quelle: UNO / Bundestag WD5</p>
+    </div>
+
+  </div>
+
+  <!-- Bridging text -->
+  <div style="margin-top:4rem; display:grid; grid-template-columns:1fr 1fr; gap:3rem;">
+    <div>
+      <div class="attributed-quote" style="margin:0;">
+        <p>„Europa muss seine Wettbewerbsfähigkeit radikal verbessern — oder es wird wirtschaftlich irrelevant. Das betrifft Deutschland mehr als jeden anderen."</p>
+        <span class="quote-attribution">Mario Draghi, Draghi-Report zur EU-Wettbewerbsfähigkeit, September 2024</span>
+      </div>
+    </div>
+    <div>
+      <p class="body-text">
+        Die Lohnstückkosten in Deutschland sind laut OECD seit 2015 stärker gestiegen
+        als im G7-Durchschnitt. Gleichzeitig sind die Unternehmensinvestitionen als
+        einziges großes G7-Land <strong>rückläufig.</strong> Das ist kein Zufall —
+        es ist die direkte Folge eines Umfelds, das Investitionen bestraft statt belohnt.
+      </p>
+      <p class="body-text" style="margin-top:1.25rem;">
+        Während China seinen BIP-Anteil von 5% auf 19% ausbaute, fiel Deutschland
+        von 7% auf 4%. Dieser Trend ist kein Naturgesetz. Er ist eine politische Entscheidung —
+        oder vielmehr: die Folge ausgebliebener Entscheidungen.
+      </p>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 6: INTERNATIONALE VORBILDER -->
+<section class="beispiele" id="beispiele">
+  <p class="section-label">06 · Internationale Vorbilder</p>
+  <h2 class="display-heading">Wer es<br><span>richtig</span><br>macht.</h2>
+  <p class="body-text" style="margin-top:2rem;">
+    Es ist keine Theorie. Andere Länder zeigen, wie gezielte Investitionen
+    in Innovation und Strukturreformen die Wettbewerbsfähigkeit dauerhaft steigern.
+    Deutschland kann — und muss — lernen.
+  </p>
+
+  <div class="beispiel-list">
+    <div class="beispiel">
+      <div class="beispiel-num">🇰🇷</div>
+      <div>
+        <div class="beispiel-tag">Digitalisierung &amp; Industriepolitik</div>
+        <div class="beispiel-country">Südkorea</div>
+        <div class="beispiel-text">
+          Südkorea investierte konsequent in digitale Infrastruktur und Bildung.
+          Samsung und LG sind heute Weltmarktführer in Elektronik und Halbleitern.
+          Der Staat setzte gezielte Industriepolitik ein — mit klaren Zielen, ohne Bürokratieblockade.
+        </div>
+        <div style="margin-top:.75rem;font-size:.78rem;color:var(--gray);">
+          <svg class="src-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M19 17H6a2 2 0 0 0-2 2"/></svg>Quelle: OECD, Science, Technology and Industry Scoreboard 2023 · World Bank Development Data
+        </div>
+      </div>
+      <div class="beispiel-result">
+        <strong>Ergebnis:</strong> Vom Entwicklungsland zum Tech-Exportweltmeister in einer Generation.
+        <div class="result-viz">
+          <div class="result-viz-title">Forschungsausgaben (F&amp;E-Quote, % des BIP — höher = besser)</div>
+          <div class="vsbar-row">
+            <span class="vsbar-name">Südkorea</span>
+            <div class="vsbar-track"><div class="vsbar-fill model" data-w="89"></div></div>
+            <span class="vsbar-val">4,9 %</span>
+          </div>
+          <div class="vsbar-row">
+            <span class="vsbar-name">Deutschland</span>
+            <div class="vsbar-track"><div class="vsbar-fill de" data-w="56"></div></div>
+            <span class="vsbar-val">3,1 %</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="beispiel">
+      <div class="beispiel-num">🇪🇪</div>
+      <div>
+        <div class="beispiel-tag">Digitale Verwaltung &amp; Startup-Ökosystem</div>
+        <div class="beispiel-country">Estland</div>
+        <div class="beispiel-text">
+          Mit nur 1,3 Millionen Einwohnern ist Estland die digitalste Nation Europas.
+          E-Residency, digitale Behördengänge, null Bürokratie. Skype, Wise und
+          Bolt entstanden hier — nicht trotz, sondern wegen der schlanken Verwaltung.
+          Nahezu alle staatlichen Dienste sind rund um die Uhr digital verfügbar.
+        </div>
+        <div style="margin-top:.75rem;font-size:.78rem;color:var(--gray);">
+          <svg class="src-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M19 17H6a2 2 0 0 0-2 2"/></svg>Quelle: e-Estonia.com · European Commission Digital Economy and Society Index (DESI) 2023
+        </div>
+      </div>
+      <div class="beispiel-result">
+        <strong>Ergebnis:</strong> Spitzenplatz im EU Digital Government Index.
+        <div class="result-viz">
+          <div class="result-viz-title">Staatliche Dienste digital verfügbar</div>
+          <div class="ring-viz">
+            <svg class="ring-svg" viewBox="0 0 64 64">
+              <circle cx="32" cy="32" r="28" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="6"/>
+              <circle class="ring-prog" cx="32" cy="32" r="28" fill="none" stroke="var(--gold)" stroke-width="6"
+                      stroke-linecap="round" transform="rotate(-90 32 32)"
+                      stroke-dasharray="175.9" stroke-dashoffset="175.9" data-off="1.8"/>
+            </svg>
+            <div class="ring-cap"><strong>≈ 99 %</strong>rund um die Uhr online — fast keine Behördengänge nötig.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="beispiel">
+      <div class="beispiel-num">🇩🇰</div>
+      <div>
+        <div class="beispiel-tag">Energiewende als Wettbewerbsstrategie</div>
+        <div class="beispiel-country">Dänemark</div>
+        <div class="beispiel-text">
+          Dänemark deckt über 50% seines Stroms aus Wind. Dieser strategische
+          Entscheid in den 1980ern machte Vestas zum weltgrößten Windturbinenhersteller
+          — und senkte langfristig die Abhängigkeit von importierten fossilen Energieträgern.
+          Heute exportiert Dänemark grüne Energie-Technologie in die ganze Welt.
+        </div>
+        <div style="margin-top:.75rem;font-size:.78rem;color:var(--gray);">
+          <svg class="src-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M19 17H6a2 2 0 0 0-2 2"/></svg>Quelle: Danish Energy Agency, Annual Energy Statistics 2024 · IEA Renewables Report 2023
+        </div>
+      </div>
+      <div class="beispiel-result">
+        <strong>Ergebnis:</strong> Energieunabhängigkeit als Exportvorteil.
+        <div class="result-viz">
+          <div class="result-viz-title">Industriestrompreis 2024 (Pence/kWh — niedriger = besser)</div>
+          <div class="vsbar-row">
+            <span class="vsbar-name">Dänemark</span>
+            <div class="vsbar-track"><div class="vsbar-fill model" data-w="47"></div></div>
+            <span class="vsbar-val">13,21</span>
+          </div>
+          <div class="vsbar-row">
+            <span class="vsbar-name">Deutschland</span>
+            <div class="vsbar-track"><div class="vsbar-fill de" data-w="95"></div></div>
+            <span class="vsbar-val">26,63</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="beispiel">
+      <div class="beispiel-num">🇸🇪</div>
+      <div>
+        <div class="beispiel-tag">F&amp;E-Investitionen &amp; Innovationskultur</div>
+        <div class="beispiel-country">Schweden</div>
+        <div class="beispiel-text">
+          Schweden investiert über 3,4% des BIP in Forschung und Entwicklung —
+          und liegt seit Jahren weit oben im EU-Innovationsindex.
+          Spotify, Klarna, Ericsson, IKEA: Innovationen als bewusste nationale Strategie,
+          verankert in Bildungssystem, Steuerpolitik und staatlicher Forschungsförderung.
+        </div>
+        <div style="margin-top:.75rem;font-size:.78rem;color:var(--gray);">
+          <svg class="src-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M19 17H6a2 2 0 0 0-2 2"/></svg>Quelle: European Innovation Scoreboard 2024 · OECD Main Science and Technology Indicators
+        </div>
+      </div>
+      <div class="beispiel-result">
+        <strong>Ergebnis:</strong> Europäischer Innovationsführer 2024.
+        <div class="result-viz">
+          <div class="result-viz-title">BIP pro Kopf in USD (höher = besser)</div>
+          <div class="vsbar-row">
+            <span class="vsbar-name">Schweden</span>
+            <div class="vsbar-track"><div class="vsbar-fill model" data-w="95"></div></div>
+            <span class="vsbar-val">57.000</span>
+          </div>
+          <div class="vsbar-row">
+            <span class="vsbar-name">Deutschland</span>
+            <div class="vsbar-track"><div class="vsbar-fill de" data-w="81"></div></div>
+            <span class="vsbar-val">48.700</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SECTION 7: FAZIT -->
+<section class="fazit" id="fazit">
+  <div class="fazit-content">
+    <p class="section-label" style="justify-content:center;">07 · Fazit</p>
+    <h2 class="display-heading" style="font-size:clamp(3.5rem,8vw,7rem);">
+      Die EZB gibt<br>den <span>Rahmen.</span><br>Deutschland<br>muss <em>handeln.</em>
+    </h2>
+    <p class="body-text" style="margin: 2.5rem auto; max-width: 660px; text-align:center;">
+      Der Grund ist strukturell: <strong>Geldpolitik steuert die Nachfrage — nicht das Angebot
+      und nicht die Produktivität.</strong> Deshalb kann die EZB Stabilität schaffen, aber keine
+      Wettbewerbsfähigkeit. Die Antwort liegt nicht in Frankfurt.
+      Sie liegt in Berlin, in den Laboren, in den Betrieben, in den Schulen.
+    </p>
+
+    <div class="fazit-list">
+      <div class="fazit-item">
+        <div class="fazit-check">→</div>
+        <div class="fazit-item-text">
+          <strong>Bürokratieabbau</strong>
+          <span>Genehmigungen digitalisieren, Unternehmen entlasten</span>
+        </div>
+      </div>
+      <div class="fazit-item">
+        <div class="fazit-check">→</div>
+        <div class="fazit-item-text">
+          <strong>Innovationsinvestitionen</strong>
+          <span>F&amp;E-Quote auf 4% des BIP anheben</span>
+        </div>
+      </div>
+      <div class="fazit-item">
+        <div class="fazit-check">→</div>
+        <div class="fazit-item-text">
+          <strong>Energieunabhängigkeit</strong>
+          <span>Erneuerbare Energien als strategischen Vorteil nutzen</span>
+        </div>
+      </div>
+      <div class="fazit-item">
+        <div class="fazit-check">→</div>
+        <div class="fazit-item-text">
+          <strong>Digitale Verwaltung</strong>
+          <span>Estlands Modell als Blaupause für Deutschland</span>
+        </div>
+      </div>
+      <div class="fazit-item">
+        <div class="fazit-check">→</div>
+        <div class="fazit-item-text">
+          <strong>Startup-Förderung</strong>
+          <span>Risikokapital, Steuererleichterungen, weniger Regulierung</span>
+        </div>
+      </div>
+      <div class="fazit-item">
+        <div class="fazit-check">→</div>
+        <div class="fazit-item-text">
+          <strong>Bildung &amp; Fachkräfte</strong>
+          <span>MINT-Förderung und qualifizierte Zuwanderung</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div class="cta-band">
+  <div class="cta-band-text">Deutschland. Der Wandel beginnt jetzt.</div>
+  <a href="#geldpolitik" class="btn-dark">Von vorne lesen</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Deutschland. Jetzt.</div>
+  <div class="footer-note">Powi Labor Q2 · Alexander Tal · Geldpolitik &amp; Wettbewerbsfähigkeit · 2026</div>
+</footer>
+
+<script>
+  // Progress bar
+  const bar = document.getElementById('progressBar');
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY;
+    const total = document.body.scrollHeight - window.innerHeight;
+    bar.style.transform = `scaleX(${scrolled / total})`;
+  });
+
+  // Intersection observer for animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        const siblings = entry.target.parentElement.querySelectorAll('.kette-item, .stat-box, .card, .beispiel');
+        siblings.forEach((el, i) => {
+          setTimeout(() => el.classList.add('visible'), i * 100);
+        });
+      }
+    });
+  }, { threshold: 0.15 });
+
+  // NavBar erst nach dem Hero einblenden
+  const navBar = document.querySelector('nav');
+  const heroEl = document.querySelector('.hero');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > heroEl.offsetHeight - 80) {
+      navBar.classList.add('visible');
+    } else {
+      navBar.classList.remove('visible');
+    }
+  }, { passive: true });
+
+  // ---- CHART DATA & RENDERING ----
+
+  // Chart 1: Industriestrompreise
+  const stromData = [
+    { flag:'🇩🇪', label:'Deutschland', val:26.63, de:true },
+    { flag:'🇬🇧', label:'GB',          val:23.52 },
+    { flag:'🇮🇹', label:'Italien',     val:20.99 },
+    { flag:'🇫🇷', label:'Frankreich',  val:16.33 },
+    { flag:'🇨🇦', label:'Kanada',      val:13.21 },
+    { flag:'🇯🇵', label:'Japan',       val:8.77,  low:true },
+    { flag:'🇺🇸', label:'USA',         val:6.23,  low:true },
+  ];
+
+  // Chart 2: Unternehmenssteuern
+  const steuerData = [
+    { flag:'🇩🇪', label:'Deutschland', val:28.36, de:true },
+    { flag:'🇫🇷', label:'Frankreich',  val:26.71 },
+    { flag:'🇮🇹', label:'Italien',     val:24.64 },
+    { flag:'🇨🇦', label:'Kanada',      val:23.87 },
+    { flag:'🇬🇧', label:'GB',          val:23.66 },
+    { flag:'🇺🇸', label:'USA',         val:23.01 },
+    { flag:'🇯🇵', label:'Japan',       val:22.93 },
+    { flag:'🇸🇪', label:'Schweden',    val:22.55, low:true },
+    { flag:'🇨🇳', label:'China',       val:19.55, low:true },
+  ];
+
+  // Chart 4: Erwerbsbevölkerung
+  const erwerbData = [
+    { flag:'🇨🇦', label:'Kanada',      val:4.4,  pos:true },
+    { flag:'🇸🇪', label:'Schweden',    val:3.8,  pos:true },
+    { flag:'🇺🇸', label:'USA',         val:3.5,  pos:true },
+    { flag:'🇫🇷', label:'Frankreich',  val:1.7,  pos:true },
+    { flag:'🇨🇳', label:'China',       val:-1.2, pos:false },
+    { flag:'🇬🇧', label:'GB',          val:-3.0, pos:false },
+    { flag:'🇮🇹', label:'Italien',     val:-6.9, pos:false },
+    { flag:'🇯🇵', label:'Japan',       val:-9.9, pos:false },
+    { flag:'🇩🇪', label:'Deutschland', val:-10.0,pos:false, de:true },
+  ];
+
+  function renderBarChart(containerId, data, maxVal, unit) {
+    const c = document.getElementById(containerId);
+    c.innerHTML = '';
+    data.forEach(d => {
+      const pct = Math.abs(d.val) / maxVal * 100;
+      const cls = d.de ? 'de' : d.low ? 'low' : '';
+      c.innerHTML += `
+        <div class="bar-row">
+          <span class="bar-flag">${d.flag}</span>
+          <span class="bar-label">${d.label}</span>
+          <div class="bar-track"><div class="bar-fill ${cls}" data-pct="${pct}"></div></div>
+          <span class="bar-val">${d.val}${unit}</span>
+        </div>`;
+    });
+  }
+
+  function renderErwerbChart(containerId, data) {
+    const c = document.getElementById(containerId);
+    c.innerHTML = '';
+    const maxAbs = 10.0;
+    data.forEach(d => {
+      const pct = Math.abs(d.val) / maxAbs * 50;
+      const cls = d.de ? 'erwerb-neg-val' : (d.pos ? 'erwerb-pos-val' : 'erwerb-neg-val');
+      const barClass = d.pos ? 'erwerb-pos' : 'erwerb-neg';
+      const color = d.pos ? '#2ecc71' : (d.de ? '#e74c3c' : '#c0392b');
+      c.innerHTML += `
+        <div class="erwerb-row">
+          <span class="bar-flag">${d.flag}</span>
+          <span class="bar-label">${d.label}</span>
+          <div class="erwerb-track">
+            <div class="erwerb-zero"></div>
+            <div class="erwerb-bar ${barClass}" data-pct="${pct}" style="background:${color};width:0%;"></div>
+          </div>
+          <span class="erwerb-val ${cls}">${d.val > 0 ? '+' : ''}${d.val}%</span>
+        </div>`;
+    });
+  }
+
+  function renderBipChart() {
+    const container = document.getElementById('bip-groups');
+    if (!container) return;
+    const data = [
+      { label: 'G7 gesamt',    c95:'#2a4a8a', c24:'#3b6fd4', v95:59, v24:42 },
+      { label: 'Deutschland',  c95:'#8a1515', c24:'#c0392b', v95:7,  v24:4  },
+      { label: 'China',        c95:'#7a5e10', c24:'#c8a84b', v95:5,  v24:19 },
+      { label: 'Rest d.Welt',  c95:'#383838', c24:'#666',    v95:37, v24:39 },
+    ];
+    const W=480, H=230, PL=18, PR=10, PT=28, PB=56;
+    const cH=H-PT-PB, maxV=65;
+    const gW=(W-PL-PR)/data.length, bW=gW*0.27, bG=gW*0.06;
+    const aY=PT+cH;
+    let s=`<svg viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;overflow:visible;">`;
+    // grid
+    [20,40,60].forEach(p=>{
+      const gy=PT+cH-(p/maxV)*cH;
+      s+=`<line x1="${PL}" y1="${gy}" x2="${W-PR}" y2="${gy}" stroke="rgba(255,255,255,.06)" stroke-width="1" stroke-dasharray="3,3"/>`;
+      s+=`<text x="${PL-2}" y="${gy+3}" text-anchor="end" font-size="8" fill="rgba(255,255,255,.25)" font-family="DM Sans,sans-serif">${p}%</text>`;
+    });
+    s+=`<line x1="${PL}" y1="${aY}" x2="${W-PR}" y2="${aY}" stroke="rgba(255,255,255,.15)" stroke-width="1"/>`;
+    data.forEach((d,i)=>{
+      const cx=PL+i*gW+gW/2;
+      const x95=cx-bW-bG/2, x24=cx+bG/2;
+      const h95=(d.v95/maxV)*cH, h24=(d.v24/maxV)*cH;
+      const y95=aY-h95, y24=aY-h24;
+      // bars (start collapsed, animate by JS)
+      s+=`<rect class="bip-svg-bar" data-yt="${y95}" data-ht="${h95}" x="${x95}" y="${aY}" width="${bW}" height="0" fill="${d.c95}" rx="2" opacity="0.65"/>`;
+      s+=`<rect class="bip-svg-bar" data-yt="${y24}" data-ht="${h24}" x="${x24}" y="${aY}" width="${bW}" height="0" fill="${d.c24}" rx="2"/>`;
+      // value labels
+      s+=`<text class="bip-svg-lbl" data-yt="${y95-4}" x="${x95+bW/2}" y="${aY}" text-anchor="middle" font-size="9.5" font-weight="600" fill="${d.c95}" font-family="DM Sans,sans-serif" opacity="0">${d.v95}%</text>`;
+      s+=`<text class="bip-svg-lbl" data-yt="${y24-4}" x="${x24+bW/2}" y="${aY}" text-anchor="middle" font-size="9.5" font-weight="600" fill="${d.c24}" font-family="DM Sans,sans-serif" opacity="0">${d.v24}%</text>`;
+      // arrow
+      const ac=d.v24>d.v95?'#2ecc71':d.v24<d.v95?'#e74c3c':'#aaa';
+      const ar=d.v24>d.v95?'↑':d.v24<d.v95?'↓':'→';
+      s+=`<text x="${cx}" y="${Math.min(y95,y24)-8}" text-anchor="middle" font-size="12" fill="${ac}" font-family="DM Sans,sans-serif">${ar}</text>`;
+      // group label (split on space)
+      const ws=d.label.split(' ');
+      const lY=aY+15;
+      ws.forEach((w,wi)=>{ s+=`<text x="${cx}" y="${lY+wi*12}" text-anchor="middle" font-size="9" fill="rgba(255,255,255,.5)" font-family="DM Sans,sans-serif">${w}</text>`; });
+    });
+    // legend
+    s+=`<rect x="${PL}" y="${H-14}" width="10" height="8" fill="#555" opacity="0.65" rx="1"/>`;
+    s+=`<text x="${PL+13}" y="${H-6}" font-size="8.5" fill="rgba(255,255,255,.4)" font-family="DM Sans,sans-serif">1995</text>`;
+    s+=`<rect x="${PL+46}" y="${H-14}" width="10" height="8" fill="#aaa" rx="1"/>`;
+    s+=`<text x="${PL+59}" y="${H-6}" font-size="8.5" fill="rgba(255,255,255,.4)" font-family="DM Sans,sans-serif">2024</text>`;
+    s+=`<text x="${W-PR}" y="${H-6}" text-anchor="end" font-size="7.5" fill="rgba(255,255,255,.2)" font-family="DM Sans,sans-serif">↑ gestiegen  ↓ gefallen</text>`;
+    s+=`</svg>`;
+    container.innerHTML = s;
+  }
+
+  function animateBipBars() {
+    document.querySelectorAll('#bip-groups .bip-svg-bar').forEach((el,i)=>{
+      setTimeout(()=>{
+        el.setAttribute('y', el.dataset.yt);
+        el.setAttribute('height', el.dataset.ht);
+      }, i*70);
+    });
+    document.querySelectorAll('#bip-groups .bip-svg-lbl').forEach((el,i)=>{
+      setTimeout(()=>{
+        el.setAttribute('y', el.dataset.yt);
+        el.setAttribute('opacity','1');
+      }, 300+i*70);
+    });
+  }
+
+  renderBipChart();
+
+  // FLOWCHART animation
+  function animateFlowchart() {
+    const nodes = document.querySelectorAll('#flowchart .flow-node');
+    const arrows = document.querySelectorAll('#flowchart .flow-arrow');
+    nodes.forEach((n, i) => {
+      setTimeout(() => {
+        n.classList.add('visible');
+        if (arrows[i]) arrows[i].classList.add('visible');
+      }, i * 220);
+    });
+  }
+
+  const flowObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateFlowchart();
+        flowObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+  const fc = document.getElementById('flowchart');
+  if (fc) flowObserver.observe(fc);
+
+  // Init charts
+  renderBarChart('bars-strom', stromData, 28, '');
+  renderBarChart('bars-steuer', steuerData, 30, '%');
+  renderErwerbChart('bars-erwerb', erwerbData);
+
+  // Animate charts when visible
+  const chartObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        // animate bar fills
+        entry.target.querySelectorAll('.bar-fill').forEach(b => {
+          b.style.width = b.dataset.pct + '%';
+        });
+        entry.target.querySelectorAll('.erwerb-bar').forEach(b => {
+          b.style.width = b.dataset.pct + '%';
+        });
+        if (entry.target.id === 'chart-bip') animateBipBars();
+        chartObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.2 });
+
+  document.querySelectorAll('.kette-item, .stat-box, .card, .beispiel').forEach(el => {
+    observer.observe(el);
+  });
+
+  document.querySelectorAll('.chart-card').forEach(el => chartObserver.observe(el));
+
+  // Result mini-visuals in Vorbilder (Vergleichsbalken + Ring)
+  const vizObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.querySelectorAll('.vsbar-fill').forEach(b => { b.style.width = b.dataset.w + '%'; });
+        entry.target.querySelectorAll('.ring-prog').forEach(r => { r.style.strokeDashoffset = r.dataset.off; });
+        vizObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+  document.querySelectorAll('.beispiel').forEach(el => vizObserver.observe(el));
+</script>
+</body>
+</html>
